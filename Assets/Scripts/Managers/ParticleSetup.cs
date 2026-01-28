@@ -7,11 +7,13 @@ public class ParticleSetup : MonoBehaviour
 {
     private void Awake()
     {
-        // Auto-run if connected
+        // Auto-run if connected (Editor Only)
+        #if UNITY_EDITOR
         if (transform.Find("MergeParticles") == null)
         {
             CreateMergeParticles();
         }
+        #endif
     }
 
     #if UNITY_EDITOR

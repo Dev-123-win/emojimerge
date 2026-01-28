@@ -47,7 +47,9 @@ public class AdManager : MonoBehaviour
 
         // FATAL WARNING: Ensure we don't accidentally ship test ads
         #if !UNITY_EDITOR
+        #pragma warning disable CS0162
         if (USE_TEST_ADS) Debug.LogWarning("!!! WARNING: SHIPPING WITH TEST ADS ENABLED !!!");
+        #pragma warning restore CS0162
         #endif
     }
 
