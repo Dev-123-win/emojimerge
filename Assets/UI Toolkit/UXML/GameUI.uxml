@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/USS/CandyStyles.uss?fileID=7433441132597879392&amp;guid=4be6a6cd81238494f9cba89592b2a29c&amp;type=3#CandyStyles" />
+    <ui:VisualElement name="GameHUD" style="flex-grow: 1;">
+        <ui:VisualElement style="flex-direction: row; justify-content: space-between; padding: 20px; align-items: flex-start;">
+            <ui:Button name="PauseButton" text="II" class="btn-candy btn-settings" style="width: 70px; height: 70px; padding: 0; font-size: 30px; border-radius: 20px;" />
+            <ui:VisualElement class="score-bubble">
+                <ui:Label name="ScoreValue" text="0" class="score-text" style="-unity-font: url(&quot;project://database/Assets/UI%20Toolkit/UXML/RussoOne-Regular.ttf?fileID=12800000&amp;guid=369eb4452d378184991f91ce082c55e0&amp;type=3#RussoOne-Regular&quot;); -unity-font-definition: initial;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="align-items: center;">
+                <ui:Label text="NEXT" style="color: white; -unity-font-style: bold; margin-bottom: 5px; text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);" />
+                <ui:VisualElement class="candy-card" style="padding: 10px; border-radius: 20px; border-width: 4px; border-color: white; background-color: rgba(255, 255, 255, 0.3);">
+                    <ui:VisualElement name="NextEmojiIcon" style="width: 60px; height: 60px; -unity-background-scale-mode: scale-to-fit;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="ComboContainer" style="position: absolute; top: 40%; left: 50%; translate: -50% -50%; align-items: center; opacity: 0;">
+            <ui:Label name="ComboText" text="x2" style="font-size: 80px; color: rgb(255, 215, 0); -unity-font-style: bold; text-shadow: 4px 4px 0 rgb(255, 69, 0);" />
+            <ui:Label text="COMBO!" style="color: white; font-size: 30px; -unity-font-style: bold; text-shadow: 2px 2px 0 black;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="position: absolute; bottom: 100px; right: 20px; align-items: center;">
+            <ui:Button name="WatchAdButton" text="🎥 +1" class="btn-candy btn-play" style="margin-bottom: 12px; font-size: 20px; padding: 10px 20px;" />
+            <ui:VisualElement style="position: relative;">
+                <ui:Button name="HammerButton" class="btn-candy btn-quit" style="width: 90px; height: 90px; border-radius: 45px; padding: 0;">
+                    <ui:Label style="font-size: 40px; background-image: url(&quot;project://database/Assets/UI%20Toolkit/Ui_assets/hammer.png?fileID=2800000&amp;guid=44ed089d1a3793b438f80b5553463e6e&amp;type=3#hammer&quot;);" />
+                </ui:Button>
+                <ui:VisualElement style="position: absolute; top: 0; right: 0; background-color: rgb(255, 0, 0); border-radius: 15px; padding: 5px 10px; border-width: 2px; border-color: white;">
+                    <ui:Label name="HammerCount" text="0" style="color: white; -unity-font-style: bold; font-size: 18px; -unity-font-definition: initial; -unity-font: url(&quot;project://database/Assets/UI%20Toolkit/UXML/RussoOne-Regular.ttf?fileID=12800000&amp;guid=369eb4452d378184991f91ce082c55e0&amp;type=3#RussoOne-Regular&quot;);" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

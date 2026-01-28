@@ -1,0 +1,109 @@
+:root {
+    /* Candy/Casual Game Palette */
+    --candy-pink: #FF69B4;
+    --candy-blue: #00BFFF;
+    --candy-orange: #FF8C00;
+    --candy-green: #32CD32;
+    --candy-purple: #9370DB;
+    --cream-white: #FFFAFA;
+    
+    --btn-shadow: rgba(0, 0, 0, 0.4);
+    --text-stroke: rgba(0,0,0,0.5);
+}
+
+/* Base Container - Bright and Cheerful background */
+.screen-container {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    /* Remove dark bg, relying on Skybox or Scene view usually, but for menu we can add a pattern */
+    background-color: rgba(0,0,0,0.2); 
+}
+
+/* The Main "Board" or Card - Opaque, Glossy */
+.candy-card {
+    background-color: #FFF8E7; /* Creamy White */
+    border-radius: 40px;
+    border-width: 8px;
+    border-color: #8B4513; /* Chocolate border */
+    padding: 40px;
+    align-items: center;
+    /* box-shadow: 0 15px 0 rgba(0,0,0,0.2); */
+}
+
+/* General Button - Bouncy 3D feel */
+.btn-candy {
+    border-radius: 25px;
+    border-width: 4px;
+    border-color: #FFFFFF;
+    padding: 15px 30px;
+    margin: 10px;
+    color: white;
+    font-size: 28px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    /* The 3D effect */
+    border-bottom-width: 12px;
+    border-bottom-color: rgba(0,0,0,0.2);
+    transition-duration: 0.1s;
+}
+
+.btn-candy:active {
+    translate: 0 8px; /* Move down */
+    border-bottom-width: 4px; /* Shrink shadow */
+}
+
+/* Variations */
+.btn-play {
+    background-color: var(--candy-green);
+    font-size: 40px;
+    padding: 20px 60px;
+    border-bottom-color: #228B22;
+}
+
+.btn-settings {
+    background-color: var(--candy-blue);
+    border-bottom-color: #1E90FF;
+}
+
+.btn-quit {
+    background-color: var(--candy-purple);
+    border-bottom-color: #4B0082;
+}
+
+/* Score Panel - Bubble Style */
+.score-bubble {
+    background-color: var(--candy-orange);
+    border-radius: 30px;
+    border-width: 4px;
+    border-color: white;
+    padding: 10px 25px;
+    /* box-shadow: 0 5px 0 #CD5C5C; */
+}
+
+.score-text {
+    font-size: 32px;
+    color: white;
+    -unity-font-style: bold;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+
+/* Settings Toggle */
+.candy-toggle-on {
+    background-color: var(--candy-green);
+    border-radius: 15px;
+    padding: 5px;
+    border-width: 2px;
+    border-color: white;
+}
+
+.candy-toggle-off {
+    background-color: var(--candy-pink); /* Red/Pink for off */
+    border-radius: 15px;
+    padding: 5px;
+    border-width: 2px;
+    border-color: white;
+}

@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/USS/CandyStyles.uss?fileID=7433441132597879392&amp;guid=4be6a6cd81238494f9cba89592b2a29c&amp;type=3#CandyStyles" />
+    <ui:VisualElement name="GameOverScreen" class="screen-container">
+        <ui:VisualElement class="candy-card" style="width: 500px;">
+            <ui:VisualElement name="GameOverTitleImage" style="width: 400px; height: 120px; -unity-background-scale-mode: scale-to-fit; margin-bottom: 20px;" />
+            <ui:Label name="FinalScoreLabel" text="SCORE: 0" class="score-text" style="font-size: 50px; margin-bottom: 10px; -unity-font-definition: initial; -unity-font: url(&quot;project://database/Assets/UI%20Toolkit/UXML/RussoOne-Regular.ttf?fileID=12800000&amp;guid=369eb4452d378184991f91ce082c55e0&amp;type=3#RussoOne-Regular&quot;);" />
+            <ui:Label name="BestScoreLabel" text="BEST: 0" style="color: rgb(139, 69, 19); font-size: 24px; margin-bottom: 40px; -unity-font-style: bold; -unity-font: url(&quot;project://database/Assets/UI%20Toolkit/UXML/RussoOne-Regular.ttf?fileID=12800000&amp;guid=369eb4452d378184991f91ce082c55e0&amp;type=3#RussoOne-Regular&quot;); -unity-font-definition: initial;" />
+            <ui:Button name="RestartButton" text="TRY AGAIN" class="btn-candy btn-play" style="width: 100%;" />
+            <ui:Button name="HomeButton" text="HOME" class="btn-candy btn-quit" style="width: 100%;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

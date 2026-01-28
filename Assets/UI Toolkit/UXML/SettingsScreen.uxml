@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/USS/CandyStyles.uss?fileID=7433441132597879392&amp;guid=4be6a6cd81238494f9cba89592b2a29c&amp;type=3#CandyStyles" />
+    <ui:VisualElement name="SettingsScreen" class="screen-container">
+        <ui:VisualElement class="candy-card" style="width: 500px;">
+            <ui:Label text="SETTINGS" style="font-size: 48px; color: rgb(139, 69, 19); -unity-font-style: bold; margin-bottom: 30px;" />
+            <ui:VisualElement style="width: 100%; margin-bottom: 15px; flex-direction: row; justify-content: space-between; align-items: center;">
+                <ui:Label text="Music" style="font-size: 28px; color: rgb(139, 69, 19); -unity-font-definition: initial; -unity-font: url(&quot;project://database/Assets/UI%20Toolkit/UXML/RussoOne-Regular.ttf?fileID=12800000&amp;guid=369eb4452d378184991f91ce082c55e0&amp;type=3#RussoOne-Regular&quot;);" />
+                <ui:Button name="MusicToggle" text="ON" class="btn-candy btn-play" style="width: 100px; padding: 10px;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="width: 100%; margin-bottom: 15px; flex-direction: row; justify-content: space-between; align-items: center;">
+                <ui:Label text="Sound" style="font-size: 28px; color: rgb(139, 69, 19); -unity-font: url(&quot;project://database/Assets/UI%20Toolkit/UXML/RussoOne-Regular.ttf?fileID=12800000&amp;guid=369eb4452d378184991f91ce082c55e0&amp;type=3#RussoOne-Regular&quot;); -unity-font-definition: initial;" />
+                <ui:Button name="SFXToggle" text="ON" class="btn-candy btn-play" style="width: 100px; padding: 10px;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="width: 100%; margin-bottom: 15px; flex-direction: row; justify-content: space-between; align-items: center;">
+                <ui:Label text="Vibration" style="font-size: 28px; color: rgb(139, 69, 19); -unity-font: url(&quot;project://database/Assets/UI%20Toolkit/UXML/RussoOne-Regular.ttf?fileID=12800000&amp;guid=369eb4452d378184991f91ce082c55e0&amp;type=3#RussoOne-Regular&quot;); -unity-font-definition: initial;" />
+                <ui:Button name="HapticsToggle" text="ON" class="btn-candy btn-play" style="width: 100px; padding: 10px;" />
+            </ui:VisualElement>
+            <ui:Button name="BackButton" text="BACK" class="btn-candy btn-quit" style="width: 100%; margin-top: 30px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
