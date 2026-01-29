@@ -6,6 +6,7 @@ public class ContainerBeautifier : MonoBehaviour
     public Color wallTopColor = new Color(0.2f, 0.7f, 1.0f);
     public Color wallBottomColor = new Color(0.05f, 0.15f, 0.4f);
     public Color rimColor = Color.white;
+    public Shader candyShader; // Assign 'Custom/CandyContainer' in inspector
 
     [Header("Trim Settings")]
     public Color trimColor = new Color(0.35f, 0.18f, 0.08f); // Chocolate Brown
@@ -20,15 +21,15 @@ public class ContainerBeautifier : MonoBehaviour
     [ContextMenu("Beautify Now")]
     public void Beautify()
     {
-        Shader candyShader = Shader.Find("Custom/CandyContainer");
-        if (candyShader == null)
+        Shader targetShader = candyShader ?? Shader.Find("Custom/CandyContainer");
+        if (targetShader == null)
         {
             // Fallback check if shader is null
             // Try to find ANY shader with that name in the project
-            candyShader = Shader.Find("Hidden/Internal-GUITexture"); // Fallback check
+            targetShader = Shader.Find("Hidden/Internal-GUITexture"); // Fallback check
         }
 
-        Material candyMat = new Material(Shader.Find("Custom/CandyContainer") ?? Shader.Find("Standard"));
+        Material candyMat = new Material(targetShader ?? Shader.Find("Standard"));
         if (candyMat.shader.name == "Custom/CandyContainer")
         {
             candyMat.SetColor("_TopColor", wallTopColor);

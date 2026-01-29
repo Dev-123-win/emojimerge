@@ -15,6 +15,9 @@ public class MergeManager : MonoBehaviour
     private float comboTimer = 0f;
     private const float COMBO_WINDOW = 1.5f;
 
+    [Header("Shaders")]
+    public Shader mergeShader; // Assign 'Custom/SwirlMerge' in inspector
+
     private Queue<GameObject> ripplePool = new Queue<GameObject>();
 
     void Awake()
@@ -104,8 +107,8 @@ public class MergeManager : MonoBehaviour
         Material m1 = r1.material;
         Material m2 = r2.material;
         
-        if (m1.shader.name != "Custom/SwirlMerge") m1.shader = Shader.Find("Custom/SwirlMerge");
-        if (m2.shader.name != "Custom/SwirlMerge") m2.shader = Shader.Find("Custom/SwirlMerge");
+        if (m1.shader.name != "Custom/SwirlMerge") m1.shader = mergeShader ?? Shader.Find("Custom/SwirlMerge");
+        if (m2.shader.name != "Custom/SwirlMerge") m2.shader = mergeShader ?? Shader.Find("Custom/SwirlMerge");
 
         LeanTween.value(0, 10, 0.15f).setDelay(0.05f).setOnUpdate((float val) => {
             m1.SetFloat("_SwirlAmount", val);

@@ -7,6 +7,11 @@ public class QualityManager : MonoBehaviour
     public int targetFrameRate = 60;
     public bool useLowQuality = false;
 
+    [Header("Shaders")]
+    public Shader highQualityShader; // Assign 'Custom/ToonEmoji3D'
+    public Shader lowQualityShader;  // Assign 'Custom/Emoji3DLite'
+    public Shader deadlineShader;    // Assign 'Custom/DeadlineScroll'
+
     void Awake()
     {
         Instance = this;
@@ -25,9 +30,9 @@ public class QualityManager : MonoBehaviour
         useLowQuality = enable;
         
         // High = Toon Shader (with wobble/specular), Low = Simple Toon
-        Shader highShader = Shader.Find("Custom/ToonEmoji3D"); 
-        Shader lowShader = Shader.Find("Custom/Emoji3DLite");
-        Shader targetShader = enable ? lowShader : highShader;
+        Shader hShader = highQualityShader ?? Shader.Find("Custom/ToonEmoji3D"); 
+        Shader lShader = lowQualityShader ?? Shader.Find("Custom/Emoji3DLite");
+        Shader targetShader = enable ? lShader : hShader;
 
         // Apply to the material globally (assuming all emojis use the same shared material)
         // Note: This requires the material to be accessible. A cleaner way would be to have referencing.

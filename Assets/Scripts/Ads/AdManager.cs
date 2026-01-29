@@ -49,11 +49,15 @@ public class AdManager : MonoBehaviour
     {
         if (bannerView != null) bannerView.Destroy();
         bannerView = new BannerView(bannerId, AdSize.Banner, AdPosition.Bottom);
+        
+        bannerView.OnBannerAdLoaded += () => {
+            UnityMainThreadDispatcher.Instance().Enqueue(() => {
+                bannerView.Show();
+            });
+        };
+
         AdRequest request = new AdRequest();
         bannerView.LoadAd(request);
-        
-        // Show by default once loaded
-        ShowBanner();
     }
 
     public void ShowBanner() => bannerView?.Show();

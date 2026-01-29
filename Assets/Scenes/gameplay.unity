@@ -319,6 +319,7 @@ MonoBehaviour:
   wallTopColor: {r: 0.2, g: 0.7, b: 1, a: 1}
   wallBottomColor: {r: 0.05, g: 0.15, b: 0.4, a: 1}
   rimColor: {r: 1, g: 1, b: 1, a: 1}
+  candyShader: {fileID: 4800000, guid: a54002fcd10d38a4d91db5bb4019963d, type: 3}
   trimColor: {r: 0.35, g: 0.18, b: 0.08, a: 1}
   trimThickness: 0.2
 --- !u!1 &203844586
@@ -539,6 +540,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e653f1b864c3d0944b0f1f53b4ab1fb6, type: 2}
   emojiPrefab: {fileID: 1999629866990277705, guid: d1cba6dd6d301e641954423c99bbaaa0,
     type: 3}
+  mergeShader: {fileID: 4800000, guid: 78e51f3c3b16c084e93e89b49eead032, type: 3}
 --- !u!114 &486941005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -891,6 +893,7 @@ MonoBehaviour:
   wallTopColor: {r: 0.2, g: 0.7, b: 1, a: 1}
   wallBottomColor: {r: 0.05, g: 0.15, b: 0.4, a: 1}
   rimColor: {r: 1, g: 1, b: 1, a: 1}
+  candyShader: {fileID: 4800000, guid: a54002fcd10d38a4d91db5bb4019963d, type: 3}
   trimColor: {r: 0.35, g: 0.18, b: 0.08, a: 1}
   trimThickness: 0.2
 --- !u!1 &1115324901
@@ -1289,6 +1292,7 @@ MonoBehaviour:
   wallTopColor: {r: 0.2, g: 0.7, b: 1, a: 1}
   wallBottomColor: {r: 0.05, g: 0.15, b: 0.4, a: 1}
   rimColor: {r: 1, g: 1, b: 1, a: 1}
+  candyShader: {fileID: 4800000, guid: a54002fcd10d38a4d91db5bb4019963d, type: 3}
   trimColor: {r: 0.35, g: 0.18, b: 0.08, a: 1}
   trimThickness: 0.2
 --- !u!1 &1387383272
@@ -1354,6 +1358,55 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1398312911
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1398312913}
+  - component: {fileID: 1398312912}
+  m_Layer: 0
+  m_Name: QualityManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1398312912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398312911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa1c0037efe2dc149bb811529f3b31b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetFrameRate: 60
+  useLowQuality: 0
+  highQualityShader: {fileID: 4800000, guid: f3dc5b91aa7b2e444ad36d6f3b78fa78, type: 3}
+  lowQualityShader: {fileID: 4800000, guid: 486495928b35f1c4e8e16ca75ddeb812, type: 3}
+  deadlineShader: {fileID: 4800000, guid: fd3e0872bd8534b44a4b5e434111aa05, type: 3}
+--- !u!4 &1398312913
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398312911}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1477,4 +1530,5 @@ SceneRoots:
   - {fileID: 1115324904}
   - {fileID: 17739669}
   - {fileID: 1549019415}
+  - {fileID: 1398312913}
   - {fileID: 1387383275}
