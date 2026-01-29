@@ -156,10 +156,6 @@ MonoBehaviour:
   spawnPoint: {fileID: 1579406201}
   minX: -4
   maxX: 4
-  currentEmoji: {fileID: 0}
-  canDrop: 1
-  nextEmojiData: {fileID: 0}
-  previewLine: {fileID: 0}
 --- !u!4 &17739669
 Transform:
   m_ObjectHideFlags: 0
@@ -257,7 +253,7 @@ Transform:
   m_GameObject: {fileID: 199621752}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -3, z: 0}
+  m_LocalPosition: {x: 0, y: -4.5, z: 0}
   m_LocalScale: {x: 10, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -320,26 +316,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c3357bbd80c39e419b409bea8c1f593, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  wallTopColor:
-    r: 0.2
-    g: 0.7
-    b: 1
-    a: 1
-  wallBottomColor:
-    r: 0.05
-    g: 0.15
-    b: 0.4
-    a: 1
-  rimColor:
-    r: 1
-    g: 1
-    b: 1
-    a: 1
-  trimColor:
-    r: 0.35
-    g: 0.18
-    b: 0.08
-    a: 1
+  wallTopColor: {r: 0.2, g: 0.7, b: 1, a: 1}
+  wallBottomColor: {r: 0.05, g: 0.15, b: 0.4, a: 1}
+  rimColor: {r: 1, g: 1, b: 1, a: 1}
+  trimColor: {r: 0.35, g: 0.18, b: 0.08, a: 1}
   trimThickness: 0.2
 --- !u!1 &203844586
 GameObject:
@@ -493,8 +473,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 820420ff119dbff4484f64c43f8880b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <IsHammerActive>k__BackingField: 0
-  infiniteHammerMode: 0
 --- !u!114 &486941002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -507,10 +485,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55e1f4a87fc9d4e40910aa4477e86973, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bannerProdId: ca-app-pub-5907527979983856/9196160594
-  interstitialProdId: ca-app-pub-5907527979983856/7531725136
-  rewardedProdId: ca-app-pub-5907527979983856/5877363115
-  gameOverCount: 0
 --- !u!114 &486941003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -534,8 +508,6 @@ MonoBehaviour:
     file: {fileID: 8300000, guid: dbb7b5f011b25b04a82616e4928ad915, type: 3}
   - name: Click
     file: {fileID: 8300000, guid: 538bfdb8c99449043a38d9acc9616509, type: 3}
-  <musicSpeaker>k__BackingField: {fileID: 0}
-  sfxSpeaker: {fileID: 0}
 --- !u!114 &486941004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -567,8 +539,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e653f1b864c3d0944b0f1f53b4ab1fb6, type: 2}
   emojiPrefab: {fileID: 1999629866990277705, guid: d1cba6dd6d301e641954423c99bbaaa0,
     type: 3}
-  currentCombo: 0
-  comboTimer: 0
 --- !u!114 &486941005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -581,32 +551,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a295f56ad6edcbd4ba86dfb827423537, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <Score>k__BackingField: 0
-  <HighScore>k__BackingField: 0
-  <HammerCount>k__BackingField: 0
   OnScoreChanged:
     m_PersistentCalls:
       m_Calls: []
-    m_CallsDirty: 1
   OnHammerCountChanged:
     m_PersistentCalls:
       m_Calls: []
-    m_CallsDirty: 1
   OnGameOver:
     m_PersistentCalls:
       m_Calls: []
-    m_CallsDirty: 1
   OnGameStarted:
     m_PersistentCalls:
       m_Calls: []
-    m_CallsDirty: 1
   OnPauseToggled:
     m_PersistentCalls:
       m_Calls: []
-    m_CallsDirty: 1
-  <IsGameActive>k__BackingField: 0
-  <IsPaused>k__BackingField: 0
-  isGameOver: 0
 --- !u!4 &486941006
 Transform:
   m_ObjectHideFlags: 0
@@ -785,7 +744,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetWidth: 9
-  cam: {fileID: 0}
 --- !u!1 &1067129911
 GameObject:
   m_ObjectHideFlags: 0
@@ -867,7 +825,7 @@ Transform:
   m_GameObject: {fileID: 1067129911}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5, y: 0, z: 0}
+  m_LocalPosition: {x: 4.5, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 10, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -930,26 +888,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c3357bbd80c39e419b409bea8c1f593, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  wallTopColor:
-    r: 0.2
-    g: 0.7
-    b: 1
-    a: 1
-  wallBottomColor:
-    r: 0.05
-    g: 0.15
-    b: 0.4
-    a: 1
-  rimColor:
-    r: 1
-    g: 1
-    b: 1
-    a: 1
-  trimColor:
-    r: 0.35
-    g: 0.18
-    b: 0.08
-    a: 1
+  wallTopColor: {r: 0.2, g: 0.7, b: 1, a: 1}
+  wallBottomColor: {r: 0.05, g: 0.15, b: 0.4, a: 1}
+  rimColor: {r: 1, g: 1, b: 1, a: 1}
+  trimColor: {r: 0.35, g: 0.18, b: 0.08, a: 1}
   trimThickness: 0.2
 --- !u!1 &1115324901
 GameObject:
@@ -984,15 +926,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   threshold: 3
-  toRemove: []
-  lineRenderer: {fileID: 0}
-  originalColor:
-    r: 1
-    g: 0
-    b: 0
-    a: 0.3
-  isWarningActive: 0
-  originalScale: {x: 0, y: 0, z: 0}
 --- !u!4 &1115324904
 Transform:
   m_ObjectHideFlags: 0
@@ -1290,7 +1223,7 @@ Transform:
   m_GameObject: {fileID: 1268600416}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5, y: 0, z: 0}
+  m_LocalPosition: {x: -4.5, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 10, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1353,26 +1286,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c3357bbd80c39e419b409bea8c1f593, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  wallTopColor:
-    r: 0.2
-    g: 0.7
-    b: 1
-    a: 1
-  wallBottomColor:
-    r: 0.05
-    g: 0.15
-    b: 0.4
-    a: 1
-  rimColor:
-    r: 1
-    g: 1
-    b: 1
-    a: 1
-  trimColor:
-    r: 0.35
-    g: 0.18
-    b: 0.08
-    a: 1
+  wallTopColor: {r: 0.2, g: 0.7, b: 1, a: 1}
+  wallBottomColor: {r: 0.05, g: 0.15, b: 0.4, a: 1}
+  rimColor: {r: 1, g: 1, b: 1, a: 1}
+  trimColor: {r: 0.35, g: 0.18, b: 0.08, a: 1}
   trimThickness: 0.2
 --- !u!1 &1387383272
 GameObject:
@@ -1501,11 +1418,6 @@ MonoBehaviour:
   gameTitleImage: {fileID: 2800000, guid: 0c4657871d121ea46badac8742dc7af6, type: 3}
   pausedTitleImage: {fileID: 2800000, guid: 1f3c433d642b5ea47b24c4c0faf0d053, type: 3}
   gameOverTitleImage: {fileID: 2800000, guid: 218280888d5e8414594c186b769de9b0, type: 3}
-  uiDocument: {fileID: 0}
-  currentScreen: 
-  settingsSetupDone: 0
-  hudSetupDone: 0
-  gameOverSetupDone: 0
 --- !u!4 &1549019415
 Transform:
   m_ObjectHideFlags: 0

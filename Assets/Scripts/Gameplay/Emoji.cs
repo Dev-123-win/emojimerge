@@ -29,7 +29,7 @@ public class Emoji : MonoBehaviour
 
     public void Initialize(EmojiData emojiData)
     {
-        if (emojiData == null) { Debug.LogError("Emoji initialized with null data!"); return; }
+        if (emojiData == null) return;
         
         data = emojiData;
         

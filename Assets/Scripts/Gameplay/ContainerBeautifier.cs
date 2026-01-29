@@ -23,7 +23,7 @@ public class ContainerBeautifier : MonoBehaviour
         Shader candyShader = Shader.Find("Custom/CandyContainer");
         if (candyShader == null)
         {
-            Debug.LogWarning("Custom/CandyContainer shader not found! Checking alternative path...");
+            // Fallback check if shader is null
             // Try to find ANY shader with that name in the project
             candyShader = Shader.Find("Hidden/Internal-GUITexture"); // Fallback check
         }

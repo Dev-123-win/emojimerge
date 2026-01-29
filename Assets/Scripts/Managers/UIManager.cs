@@ -32,6 +32,25 @@ public class UIManager : MonoBehaviour
         Instance = this;
         uiDocument = GetComponent<UIDocument>();
         root = uiDocument.rootVisualElement;
+        
+        ApplySafeArea();
+    }
+
+    private void ApplySafeArea()
+    {
+        if (root == null || root.panel == null) return;
+
+        Rect safeArea = Screen.safeArea;
+
+        // Convert safe area from screen pixels to UI Toolkit panel coordinates
+        Vector2 leftTop = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(safeArea.xMin, Screen.height - safeArea.yMax));
+        Vector2 rightBottom = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(Screen.width - safeArea.xMax, safeArea.yMin));
+
+        // Apply as padding to the root element to keep all screens safe
+        root.style.paddingLeft = leftTop.x;
+        root.style.paddingTop = leftTop.y;
+        root.style.paddingRight = rightBottom.x;
+        root.style.paddingBottom = rightBottom.y;
     }
 
     private VisualElement GetOrCacheScreen(string screenName, VisualTreeAsset asset)
@@ -61,6 +80,8 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
+        ApplySafeArea();
+        
         GameManager.Instance.OnGameOver.AddListener(ShowGameOver);
         GameManager.Instance.OnPauseToggled.AddListener(OnPauseToggled);
         GameManager.Instance.OnScoreChanged.AddListener(() => {

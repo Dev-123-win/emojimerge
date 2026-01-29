@@ -186,11 +186,7 @@ public class MergeManager : MonoBehaviour
 
     private void SpawnRipple(Vector3 position)
     {
-        if (rippleSprite == null)
-        {
-            Debug.LogWarning("Merge rippleSprite is not assigned in MergeManager Inspector!");
-            return;
-        }
+        if (rippleSprite == null) return;
 
         // Layer 1: The fast inner core "punch"
         CreateRippleLayer(position, 4f, 0.25f, 0.7f, LeanTweenType.easeOutQuad);

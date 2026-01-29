@@ -10,33 +10,22 @@ public class AdManager : MonoBehaviour
     private InterstitialAd interstitialAd;
     private RewardedAd rewardedAd;
 
-    // --- PRODUCTION IDs ---
-    private const bool USE_TEST_ADS = false; // ENABLED PRODUCTION MODE
-
-    #if UNITY_ANDROID
-    private string bannerProdId = "ca-app-pub-5907527979983856/9196160594";
-    private string interstitialProdId = "ca-app-pub-5907527979983856/7531725136";
-    private string rewardedProdId = "ca-app-pub-5907527979983856/5877363115";
-
-    private string bannerId => USE_TEST_ADS ? "ca-app-pub-3940256099942544/6300978111" : bannerProdId;
-    private string interstitialId => USE_TEST_ADS ? "ca-app-pub-3940256099942544/1033173712" : interstitialProdId;
-    private string rewardedId => USE_TEST_ADS ? "ca-app-pub-3940256099942544/5224354917" : rewardedProdId;
+#if UNITY_ANDROID
+    private const string bannerId = "ca-app-pub-5907527979983856/9196160594";
+    private const string interstitialId = "ca-app-pub-5907527979983856/7531725136";
+    private const string rewardedId = "ca-app-pub-5907527979983856/5877363115";
     #elif UNITY_IPHONE
-    private string bannerProdId = "ca-app-pub-5907527979983856/9196160594"; // Using provided IDs
-    private string interstitialProdId = "ca-app-pub-5907527979983856/7531725136";
-    private string rewardedProdId = "ca-app-pub-5907527979983856/5877363115";
-
-    private string bannerId => USE_TEST_ADS ? "ca-app-pub-3940256099942544/2934735716" : bannerProdId;
-    private string interstitialId => USE_TEST_ADS ? "ca-app-pub-3940256099942544/4411468910" : interstitialProdId;
-    private string rewardedId => USE_TEST_ADS ? "ca-app-pub-3940256099942544/1712485313" : rewardedProdId;
+    private const string bannerId = "ca-app-pub-5907527979983856/9196160594";
+    private const string interstitialId = "ca-app-pub-5907527979983856/7531725136";
+    private const string rewardedId = "ca-app-pub-5907527979983856/5877363115";
     #else
-    private string bannerId = "unused";
-    private string interstitialId = "unused";
-    private string rewardedId = "unused";
+    private const string bannerId = "unused";
+    private const string interstitialId = "unused";
+    private const string rewardedId = "unused";
     #endif
 
     private int gameOverCount = 0;
-    private const int INTERSTITIAL_FREQUENCY = 3; // Show every 3rd game over
+    private const int INTERSTITIAL_FREQUENCY = 3; 
 
     void Awake()
     {
@@ -44,13 +33,6 @@ public class AdManager : MonoBehaviour
         else Destroy(gameObject);
         
         DontDestroyOnLoad(gameObject);
-
-        // FATAL WARNING: Ensure we don't accidentally ship test ads
-        #if !UNITY_EDITOR
-        #pragma warning disable CS0162
-        if (USE_TEST_ADS) Debug.LogWarning("!!! WARNING: SHIPPING WITH TEST ADS ENABLED !!!");
-        #pragma warning restore CS0162
-        #endif
     }
 
     void Start()
@@ -69,6 +51,9 @@ public class AdManager : MonoBehaviour
         bannerView = new BannerView(bannerId, AdSize.Banner, AdPosition.Bottom);
         AdRequest request = new AdRequest();
         bannerView.LoadAd(request);
+        
+        // Show by default once loaded
+        ShowBanner();
     }
 
     public void ShowBanner() => bannerView?.Show();
@@ -88,17 +73,13 @@ public class AdManager : MonoBehaviour
     public void ShowInterstitial()
     {
         gameOverCount++;
-        if (gameOverCount % INTERSTITIAL_FREQUENCY != 0) 
-        {
-            Debug.Log($"Ad suppressed. Frequency {gameOverCount}/{INTERSTITIAL_FREQUENCY}");
-            return;
-        }
+        if (gameOverCount % INTERSTITIAL_FREQUENCY != 0) return;
 
         if (interstitialAd != null && interstitialAd.CanShowAd())
         {
             interstitialAd.Show();
         }
-        LoadInterstitial(); // Preload next
+        LoadInterstitial(); 
     }
     #endregion
 
@@ -109,15 +90,16 @@ public class AdManager : MonoBehaviour
     {
         if (rewardedAd != null) rewardedAd.Destroy();
         RewardedAd.Load(rewardedId, new AdRequest(), (ad, error) => {
-            if (error != null)
-            {
-                Debug.LogWarning("Rewarded ad failed to load: " + error);
-                Invoke(nameof(LoadRewarded), 10f); // Retry after 10s
-                OnRewardedAdReady?.Invoke(false);
-                return;
-            }
-            rewardedAd = ad;
-            OnRewardedAdReady?.Invoke(true);
+            UnityMainThreadDispatcher.Instance().Enqueue(() => {
+                if (error != null)
+                {
+                    Invoke(nameof(LoadRewarded), 10f); 
+                    OnRewardedAdReady?.Invoke(false);
+                    return;
+                }
+                rewardedAd = ad;
+                OnRewardedAdReady?.Invoke(true);
+            });
         });
     }
 
@@ -126,16 +108,13 @@ public class AdManager : MonoBehaviour
         if (rewardedAd != null && rewardedAd.CanShowAd())
         {
             rewardedAd.Show((Reward reward) => {
-                Debug.Log("User earned reward: " + reward.Amount);
-                GameManager.Instance.AddHammer(1);
-                OnRewardedAdReady?.Invoke(false); // Ad consumed
+                UnityMainThreadDispatcher.Instance().Enqueue(() => {
+                    GameManager.Instance.AddHammer(1);
+                    OnRewardedAdReady?.Invoke(false);
+                });
             });
         }
-        else
-        {
-            Debug.Log("Rewarded ad not ready yet.");
-        }
-        LoadRewarded(); // Preload next
+        LoadRewarded(); 
     }
     #endregion
 }

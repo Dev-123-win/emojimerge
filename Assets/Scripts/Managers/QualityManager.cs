@@ -18,8 +18,6 @@ public class QualityManager : MonoBehaviour
         // Also check refresh rate (some low end screens are locked)
         // Set initial state
         SetLowQuality(isLowEnd);
-        
-        Debug.Log($"Device Specs: RAM={SystemInfo.systemMemorySize}MB, VRAM={SystemInfo.graphicsMemorySize}MB. Setting LowQuality={isLowEnd}");
     }
 
     public void SetLowQuality(bool enable)
@@ -48,13 +46,11 @@ public class QualityManager : MonoBehaviour
             Application.targetFrameRate = 30;
             Time.fixedDeltaTime = 0.033f;
             QualitySettings.vSyncCount = 0;
-            Debug.Log("Switched to Low Quality (Lite Shader + 30 FPS)");
         }
         else
         {
             Application.targetFrameRate = 60;
             Time.fixedDeltaTime = 0.02f;
-            Debug.Log("Switched to High Quality (Full Shader + 60 FPS)");
         }
     }
 }

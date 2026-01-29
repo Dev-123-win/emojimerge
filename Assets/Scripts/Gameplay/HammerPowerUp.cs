@@ -5,9 +5,6 @@ public class HammerPowerUp : MonoBehaviour
     public static HammerPowerUp Instance;
     public bool IsHammerActive { get; private set; }
     
-    [Header("Testing")]
-    public bool infiniteHammerMode = false; // Tick this in Unity for unlimited testing!
-
     void Awake()
     {
         Instance = this;
@@ -24,7 +21,7 @@ public class HammerPowerUp : MonoBehaviour
         }
 
         // 2. ACTIVATE: Check if player has hammers
-        if (infiniteHammerMode || GameManager.Instance.HammerCount > 0)
+        if (GameManager.Instance.HammerCount > 0)
         {
             IsHammerActive = true;
             UIManager.Instance?.SetHammerButtonVisual(true);
@@ -40,12 +37,7 @@ public class HammerPowerUp : MonoBehaviour
             // PLAYER IS OUT OF HAMMERS -> Suggest ad
             if (AdManager.Instance != null)
             {
-                Debug.Log("Hammer empty. Showing rewarded ad...");
                 AdManager.Instance.ShowRewarded();
-            }
-            else
-            {
-                Debug.LogWarning("AdManager missing - cannot reward hammer.");
             }
         }
     }
@@ -116,8 +108,7 @@ public class HammerPowerUp : MonoBehaviour
                 }
             });
 
-            if (!infiniteHammerMode)
-                GameManager.Instance.UseHammer();
+            GameManager.Instance.UseHammer();
 
             AudioManager.Instance.PlaySFX("HammerSmash");
             

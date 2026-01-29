@@ -65,7 +65,6 @@ public class ParticleSetup : MonoBehaviour
         if (em == null) em = gameObject.AddComponent<EffectsManager>();
         em.mergeParticlePrefab = ps;
 
-        Debug.Log("Created 'MergeParticles' and assigned to EffectsManager!");
     }
     #endif
 }
